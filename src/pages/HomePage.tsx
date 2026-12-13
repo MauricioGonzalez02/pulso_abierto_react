@@ -89,7 +89,7 @@ function HomePage() {
     if (status === 'loading') {
       return {
         type: 'loading',
-        message: 'Cargando cotizaciones...',
+        message: 'Consultando cotizaciones...',
       }
     }
 
@@ -100,10 +100,20 @@ function HomePage() {
       }
     }
 
-    if (status === 'empty' || (status === 'success' && filteredCryptos.length === 0)) {
+    if (
+      status === 'empty' ||
+      (status === 'success' && filteredCryptos.length === 0)
+    ) {
       return {
         type: 'empty',
         message: 'No se encontraron criptomonedas con esos criterios.',
+      }
+    }
+
+    if (status === 'success') {
+      return {
+        type: 'success',
+        message: `Se encontraron ${filteredCryptos.length} criptomonedas.`,
       }
     }
 
