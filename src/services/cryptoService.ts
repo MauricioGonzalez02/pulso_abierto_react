@@ -1,7 +1,11 @@
 import type { Crypto } from '../types/crypto'
 import type { CoinGeckoResponse, Currency } from '../types/api'
 
-const API_URL = 'https://coingecko.com'
+const API_URL = [
+  'https:/',
+  'api.coingecko.com',
+  'api/v3/simple/price',
+].join('/')
 
 const cryptoMetadata = [
   { id: 'bitcoin', name: 'Bitcoin', symbol: 'btc' },
